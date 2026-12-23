@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple income and expense tracker built with HTML, CSS and JavaScript." />
+  <title>Income &amp; Expense Tracker</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">₹</span>
+        <h1 class="brand__title">Money<span>Track</span></h1>
+      </div>
+
+      <!-- Dark / light mode toggle -->
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="container main">
+
+    <!-- Summary cards -->
+    <section class="summary" aria-label="Summary">
+      <article class="card card--balance">
+        <h2 class="card__label">Balance</h2>
+        <p id="balance" class="card__amount">₹0.00</p>
+      </article>
+
+      <article class="card card--income">
+        <h2 class="card__label">Total Income</h2>
+        <p id="totalIncome" class="card__amount">₹0.00</p>
+      </article>
+
+      <article class="card card--expense">
+        <h2 class="card__label">Total Expenses</h2>
+        <p id="totalExpense" class="card__amount">₹0.00</p>
+      </article>
+    </section>
+
+    <div class="layout">
+      <!-- Add transaction form -->
+      <section class="panel" aria-labelledby="formTitle">
+        <h2 id="formTitle" class="panel__title">Add Transaction</h2>
+
+        <form id="transactionForm" class="form" novalidate>
+          <!-- Type: income or expense -->
+          <fieldset class="form__group">
+            <legend class="form__label">Type</legend>
+            <div class="type-switch">
+              <input type="radio" id="typeIncome" name="type" value="income" checked />
+              <label for="typeIncome" class="type-switch__option type-switch__option--income">Income</label>
+
+              <input type="radio" id="typeExpense" name="type" value="expense" />
+              <label for="typeExpense" class="type-switch__option type-switch__option--expense">Expense</label>
+            </div>
+          </fieldset>
+
+          <!-- Description -->
+          <div class="form__group">
+            <label for="description" class="form__label">Description</label>
+            <input type="text" id="description" class="form__input" placeholder="e.g. Monthly salary" maxlength="50" />
+            <small class="form__error" id="descriptionError"></small>
+          </div>
+
+          <!-- Amount -->
+          <div class="form__group">
+            <label for="amount" class="form__label">Amount (₹)</label>
+            <input type="number" id="amount" class="form__input" placeholder="e.g. 2500" min="0" step="0.01" inputmode="decimal" />
+            <small class="form__error" id="amountError"></small>
+          </div>
+
+          <!-- Category + Date side by side on bigger screens -->
+          <div class="form__row">
+            <div class="form__group">
+              <label for="category" class="form__label">Category</label>
+              <select id="category" class="form__input">
+                <!-- Options are filled in by script.js based on the type -->
+              </select>
+              <small class="form__error" id="categoryError"></small>
+            </div>
+
+            <div class="form__group">
+              <label for="date" class="form__label">Date</label>
+              <input type="date" id="date" class="form__input" />
+              <small class="form__error" id="dateError"></small>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary">+ Add Transaction</button>
+        </form>
+      </section>
+
+      <!-- Transaction list -->
+      <section class="panel" aria-labelledby="historyTitle">
+        <div class="panel__head">
+          <h2 id="historyTitle" class="panel__title">History</h2>
+          <span id="transactionCount" class="badge">0 items</span>
+        </div>
+
+        <ul id="transactionList" class="list" aria-live="polite"></ul>
+
+        <!-- Shown when there are no transactions -->
+        <div id="emptyState" class="empty">
+          <span class="empty__icon" aria-hidden="true">📭</span>
+          <p class="empty__title">No transactions yet</p>
+          <p class="empty__text">Add your first income or expense using the form.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Data is saved in your browser (localStorage).</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

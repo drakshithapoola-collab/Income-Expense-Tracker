@@ -1,0 +1,529 @@
+/* =========================================================
+   1. THEME VARIABLES
+   Light theme is the default. Dark theme overrides them
+   when <html data-theme="dark"> is set by script.js.
+   ========================================================= */
+:root {
+  --bg: #f3f5fb;
+  --surface: #ffffff;
+  --surface-alt: #f7f8fc;
+  --text: #1e2235;
+  --text-muted: #6b7185;
+  --border: #e3e6ef;
+
+  --primary: #6c5ce7;
+  --primary-dark: #5846d6;
+  --income: #12b886;
+  --expense: #f0506e;
+  --error: #e03131;
+
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(30, 34, 53, 0.08);
+  --transition: 0.25s ease;
+}
+
+[data-theme="dark"] {
+  --bg: #11131c;
+  --surface: #1b1e2b;
+  --surface-alt: #232738;
+  --text: #eef0f7;
+  --text-muted: #9aa0b6;
+  --border: #2e3347;
+
+  --primary: #8b7cf6;
+  --primary-dark: #7465ee;
+  --income: #38d9a9;
+  --expense: #ff6b81;
+  --error: #ff6b6b;
+
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   2. BASE / RESET
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background var(--transition), color var(--transition);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* =========================================================
+   3. HEADER
+   ========================================================= */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand__logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), #a29bfe);
+  color: #fff;
+  font-weight: 700;
+}
+
+.brand__title {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.brand__title span {
+  color: var(--primary);
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: transform var(--transition), background var(--transition);
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg);
+}
+
+/* =========================================================
+   4. MAIN LAYOUT
+   ========================================================= */
+.main {
+  flex: 1;
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+
+/* Summary cards: 1 column on mobile, 3 on larger screens */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  border-left: 5px solid var(--primary);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card--balance {
+  background: linear-gradient(135deg, var(--primary), #a29bfe);
+  color: #fff;
+  border-left: none;
+}
+
+.card--income  { border-left-color: var(--income); }
+.card--expense { border-left-color: var(--expense); }
+
+.card__label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.card__amount {
+  font-size: 1.7rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.card--income .card__amount  { color: var(--income); }
+.card--expense .card__amount { color: var(--expense); }
+
+/* Form + list: stacked on mobile, side by side on desktop */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  transition: background var(--transition);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.panel__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.panel > .panel__title {
+  margin-bottom: 16px;
+}
+
+.badge {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   5. FORM
+   ========================================================= */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: none;
+  min-width: 0;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.form__label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form__input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form__input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+}
+
+/* Red border when a field is invalid */
+.form__input.is-invalid {
+  border-color: var(--error);
+}
+
+.form__error {
+  color: var(--error);
+  font-size: 0.8rem;
+  min-height: 1em;
+}
+
+/* Make the date picker icon visible in dark mode */
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/* Income / Expense switch (styled radio buttons) */
+.type-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.type-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.type-switch__option {
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+#typeIncome:checked + .type-switch__option--income {
+  background: var(--income);
+  border-color: var(--income);
+  color: #fff;
+}
+
+#typeExpense:checked + .type-switch__option--expense {
+  background: var(--expense);
+  border-color: var(--expense);
+  color: #fff;
+}
+
+.type-switch input:focus-visible + .type-switch__option {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   6. BUTTONS
+   ========================================================= */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn--primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn--primary:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   7. TRANSACTION LIST
+   ========================================================= */
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border-left: 4px solid var(--income);
+  animation: slideIn 0.3s ease;
+}
+
+.item--expense {
+  border-left-color: var(--expense);
+}
+
+.item__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #fff;
+  background: var(--income);
+}
+
+.item--expense .item__icon {
+  background: var(--expense);
+}
+
+.item__info {
+  flex: 1;
+  min-width: 0; /* lets long text truncate */
+}
+
+.item__desc {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item__meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.item__amount {
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--income);
+}
+
+.item--expense .item__amount {
+  color: var(--expense);
+}
+
+.item__delete {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.item__delete:hover,
+.item__delete:focus-visible {
+  background: var(--expense);
+  color: #fff;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   8. EMPTY STATE
+   ========================================================= */
+.empty {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--text-muted);
+}
+
+.empty__icon {
+  font-size: 2.5rem;
+}
+
+.empty__title {
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 8px;
+}
+
+.empty__text {
+  font-size: 0.9rem;
+}
+
+/* Hide helper used by script.js */
+.hidden {
+  display: none;
+}
+
+/* =========================================================
+   9. FOOTER
+   ========================================================= */
+.footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   10. RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+/* Small phones: tighten the list items */
+@media (max-width: 400px) {
+  .item {
+    flex-wrap: wrap;
+  }
+  .item__icon {
+    display: none;
+  }
+}
+
+/* Tablets (600px and up) */
+@media (min-width: 600px) {
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card--balance {
+    grid-column: span 2;
+  }
+  .form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panel {
+    padding: 24px;
+  }
+}
+
+/* Desktops (960px and up) */
+@media (min-width: 960px) {
+  .summary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .card--balance {
+    grid-column: auto;
+  }
+  .layout {
+    grid-template-columns: 380px 1fr;
+    align-items: start;
+  }
+}
